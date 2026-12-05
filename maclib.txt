@@ -336,7 +336,8 @@ function MacLib:Window(Settings)
 	information.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	information.BorderSizePixel = 0
 	information.Position = UDim2.fromOffset(0, 31)
-	information.Size = UDim2.new(1, 0, 0, 42)
+	information.Size = UDim2.new(1, 0, 0, 72)
+	information.ClipsDescendants = true
 
 	local divider2 = Instance.new("Frame")
 	divider2.Name = "Divider"
@@ -472,8 +473,8 @@ function MacLib:Window(Settings)
 	sidebarGroup.BackgroundTransparency = 1
 	sidebarGroup.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	sidebarGroup.BorderSizePixel = 0
-	sidebarGroup.Position = UDim2.fromOffset(0, 46)
-	sidebarGroup.Size = UDim2.new(1, 0, 1, -46)
+	sidebarGroup.Position = UDim2.fromOffset(0, 110)
+	sidebarGroup.Size = UDim2.new(1, 0, 1, -110)
 
 	local userInfo = Instance.new("Frame")
 	userInfo.Name = "UserInfo"
@@ -616,7 +617,7 @@ function MacLib:Window(Settings)
 	sidebarGroupUIPadding.Name = "SidebarGroupUIPadding"
 	sidebarGroupUIPadding.PaddingLeft = UDim.new(0, 10)
 	sidebarGroupUIPadding.PaddingRight = UDim.new(0, 10)
-	sidebarGroupUIPadding.PaddingTop = UDim.new(0, 31)
+	sidebarGroupUIPadding.PaddingTop = UDim.new(0, 8)
 	sidebarGroupUIPadding.Parent = sidebarGroup
 
 	local tabSwitchers = Instance.new("Frame")
@@ -1508,7 +1509,7 @@ function MacLib:Window(Settings)
 			tabSwitcher.TextColor3 = Color3.fromRGB(244, 247, 252)
 			tabSwitcher.TextSize = 14
 			tabSwitcher.AutoButtonColor = false
-			tabSwitcher.AnchorPoint = Vector2.new(0.5, 0)
+			tabSwitcher.AnchorPoint = Vector2.new(0, 0)
 			tabSwitcher.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 			tabSwitcher.BackgroundTransparency = 1
 			tabSwitcher.BorderColor3 = Color3.fromRGB(0, 0, 0)
@@ -1527,7 +1528,7 @@ function MacLib:Window(Settings)
 			tabSwitcherUIStroke.Name = "TabSwitcherUIStroke"
 			tabSwitcherUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 			tabSwitcherUIStroke.Color = Color3.fromRGB(236, 240, 248)
-			tabSwitcherUIStroke.Transparency = 1
+			tabSwitcherUIStroke.Transparency = 0.4
 			tabSwitcherUIStroke.Parent = tabSwitcher
 
 			local tabSwitcherUIListLayout = Instance.new("UIListLayout")
@@ -1631,7 +1632,7 @@ function MacLib:Window(Settings)
 			elementsScrollingUIListLayout.Padding = UDim.new(0, 4)
 			elementsScrollingUIListLayout.FillDirection = Enum.FillDirection.Horizontal
 			elementsScrollingUIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-			elementsScrollingUIListLayout.Parent = elementsScrolling
+			elementsScrollingUIListLayout.Parent = nil
 
 			local left = Instance.new("Frame")
 			left.Name = "Left"
@@ -1640,8 +1641,9 @@ function MacLib:Window(Settings)
 			left.BackgroundTransparency = 1
 			left.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			left.BorderSizePixel = 0
-			left.Position = UDim2.fromScale(0.512, 0)
-			left.Size = UDim2.new(0.5, -10, 0, 0)
+			left.AnchorPoint = Vector2.new(0, 0)
+			left.Position = UDim2.new(0, 0, 0, 0)
+			left.Size = UDim2.new(0.5, -8, 0, 0)
 
 			local leftUIListLayout = Instance.new("UIListLayout")
 			leftUIListLayout.Name = "LeftUIListLayout"
@@ -1659,8 +1661,9 @@ function MacLib:Window(Settings)
 			right.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			right.BorderSizePixel = 0
 			right.LayoutOrder = 1
-			right.Position = UDim2.fromScale(0.512, 0)
-			right.Size = UDim2.new(0.5, -10, 0, 0)
+			right.AnchorPoint = Vector2.new(0, 0)
+			right.Position = UDim2.new(0.5, 8, 0, 0)
+			right.Size = UDim2.new(0.5, -8, 0, 0)
 
 			local rightUIListLayout = Instance.new("UIListLayout")
 			rightUIListLayout.Name = "RightUIListLayout"
@@ -1683,7 +1686,7 @@ function MacLib:Window(Settings)
 				section.BorderSizePixel = 0
 				section.Position = UDim2.fromScale(0, 6.78e-08)
 				section.Size = UDim2.fromScale(1, 0)
-				section.ClipsDescendants = true
+				section.ClipsDescendants = false
 				section.Parent = Settings.Side == "Left" and left or right
 
 				local sectionUICorner = Instance.new("UICorner")
@@ -1717,12 +1720,25 @@ function MacLib:Window(Settings)
 					local button = Instance.new("Frame")
 					button.Name = "Button"
 					button.AutomaticSize = Enum.AutomaticSize.Y
-					button.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-					button.BackgroundTransparency = 1
+					button.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+					button.BackgroundTransparency = 0.9
 					button.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					button.BorderSizePixel = 0
-					button.Size = UDim2.new(1, 0, 0, 20)
+					button.Size = UDim2.new(1, 0, 0, 28)
 					button.Parent = section
+
+					local buttonCorner = Instance.new("UICorner")
+					buttonCorner.Name = "ButtonCorner"
+					buttonCorner.CornerRadius = UDim.new(0, 8)
+					buttonCorner.Parent = button
+
+					local buttonEdge = Instance.new("UIStroke")
+					buttonEdge.Name = "ButtonEdge"
+					buttonEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					buttonEdge.Color = Color3.fromRGB(236, 240, 248)
+					buttonEdge.Transparency = 0.22
+					buttonEdge.Thickness = 1.15
+					buttonEdge.Parent = button
 
 					local buttonInteract = Instance.new("TextButton")
 					buttonInteract.Name = "ButtonInteract"
@@ -1804,6 +1820,152 @@ function MacLib:Window(Settings)
 						MacLib.Options[Flag] = ButtonFunctions
 					end
 					return ButtonFunctions
+				end
+
+
+				function SectionFunctions:FlexButton(Settings, Flag)
+					local FlexFunctions = { Settings = Settings, State = Settings.Default and true or false }
+					local row = Instance.new("Frame")
+					row.Name = "FlexButton"
+					row.AutomaticSize = Enum.AutomaticSize.Y
+					row.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+					row.BackgroundTransparency = 0.9
+					row.BorderSizePixel = 0
+					row.Size = UDim2.new(1, 0, 0, 0)
+					row.Parent = section
+
+					local rowCorner = Instance.new("UICorner")
+					rowCorner.CornerRadius = UDim.new(0, 8)
+					rowCorner.Parent = row
+
+					local rowEdge = Instance.new("UIStroke")
+					rowEdge.Name = "ButtonEdge"
+					rowEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					rowEdge.Color = Color3.fromRGB(236, 240, 248)
+					rowEdge.Transparency = 0.22
+					rowEdge.Thickness = 1.15
+					rowEdge.Parent = row
+
+					local pad = Instance.new("UIPadding")
+					pad.PaddingTop = UDim.new(0, 6)
+					pad.PaddingBottom = UDim.new(0, 6)
+					pad.PaddingLeft = UDim.new(0, 8)
+					pad.PaddingRight = UDim.new(0, 8)
+					pad.Parent = row
+
+					local layout = Instance.new("UIListLayout")
+					layout.Padding = UDim.new(0, 4)
+					layout.SortOrder = Enum.SortOrder.LayoutOrder
+					layout.Parent = row
+
+					local title = Instance.new("TextLabel")
+					title.Name = "FlexTitle"
+					title.BackgroundTransparency = 1
+					title.FontFace = Font.new(assets.interFont, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+					title.Text = Settings.Name or "Button"
+					title.TextColor3 = Color3.fromRGB(244, 247, 252)
+					title.TextSize = 12
+					title.TextXAlignment = Enum.TextXAlignment.Left
+					title.TextTruncate = Enum.TextTruncate.AtEnd
+					title.Size = UDim2.new(1, Settings.Toggle and -78 or -58, 0, 16)
+					title.Parent = row
+
+					if Settings.Hint and Settings.Hint ~= "" then
+						local hint = Instance.new("TextLabel")
+						hint.Name = "FlexHint"
+						hint.BackgroundTransparency = 1
+						hint.FontFace = Font.new(assets.interFont)
+						hint.Text = Settings.Hint
+						hint.TextColor3 = Color3.fromRGB(186, 196, 214)
+						hint.TextSize = 11
+						hint.TextWrapped = true
+						hint.TextXAlignment = Enum.TextXAlignment.Left
+						hint.AutomaticSize = Enum.AutomaticSize.Y
+						hint.Size = UDim2.new(1, 0, 0, 0)
+						hint.LayoutOrder = 1
+						hint.Parent = row
+					end
+
+					local press = Instance.new("TextButton")
+					press.Name = "FlexPress"
+					press.AnchorPoint = Vector2.new(1, 0)
+					press.Position = UDim2.new(1, 0, 0, 0)
+					press.Size = UDim2.fromOffset(Settings.Toggle and 52 or 64, 22)
+					press.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+					press.BackgroundTransparency = 0.82
+					press.AutoButtonColor = false
+					press.FontFace = Font.new(assets.interFont, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+					press.Text = Settings.PressText or "жать"
+					press.TextSize = 11
+					press.TextColor3 = Color3.fromRGB(255, 255, 255)
+					press.ZIndex = 2
+					press.Parent = row
+					local pressCorner = Instance.new("UICorner")
+					pressCorner.CornerRadius = UDim.new(0, 6)
+					pressCorner.Parent = press
+					local pressEdge = Instance.new("UIStroke")
+					pressEdge.Name = "ButtonEdge"
+					pressEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					pressEdge.Color = Color3.fromRGB(236, 240, 248)
+					pressEdge.Transparency = 0.35
+					pressEdge.Parent = press
+					press.MouseButton1Click:Connect(function()
+						if Settings.Callback then
+							Settings.Callback()
+						end
+					end)
+
+					if Settings.Toggle then
+						local mark = Instance.new("TextButton")
+						mark.Name = "FlexMark"
+						mark.AnchorPoint = Vector2.new(1, 0)
+						mark.Position = UDim2.new(1, -58, 0, 0)
+						mark.Size = UDim2.fromOffset(22, 22)
+						mark.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+						mark.BackgroundTransparency = 0.78
+						mark.AutoButtonColor = false
+						mark.FontFace = Font.new(assets.interFont, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+						mark.TextSize = 14
+						mark.TextColor3 = Color3.fromRGB(255, 255, 255)
+						mark.ZIndex = 2
+						mark.Parent = row
+						local markCorner = Instance.new("UICorner")
+						markCorner.CornerRadius = UDim.new(0, 6)
+						markCorner.Parent = mark
+						local markEdge = Instance.new("UIStroke")
+						markEdge.Name = "ButtonEdge"
+						markEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+						markEdge.Color = Color3.fromRGB(236, 240, 248)
+						markEdge.Transparency = 0.3
+						markEdge.Parent = mark
+
+						local function paint(state)
+							FlexFunctions.State = state and true or false
+							mark.Text = state and (Settings.OnText or "✓") or (Settings.OffText or "")
+							mark.BackgroundTransparency = state and 0.55 or 0.82
+						end
+						paint(FlexFunctions.State)
+						mark.MouseButton1Click:Connect(function()
+							paint(not FlexFunctions.State)
+							if Settings.onToggle then
+								Settings.onToggle(FlexFunctions.State)
+							end
+						end)
+						function FlexFunctions:SetState(state)
+							paint(state)
+						end
+					end
+
+					function FlexFunctions:UpdateName(Name)
+						title.Text = Name
+					end
+					function FlexFunctions:SetVisibility(State)
+						row.Visible = State
+					end
+					if Flag then
+						MacLib.Options[Flag] = FlexFunctions
+					end
+					return FlexFunctions
 				end
 
 				function SectionFunctions:Toggle(Settings, Flag)
@@ -4712,17 +4874,17 @@ function MacLib:Window(Settings)
 				local easetime = 0.15
 
 				if currentTabInstance then
-					currentTabInstance.Parent = nil
+					currentTabInstance.Visible = false
 				end
 
 				for i, tabInfo in pairs(tabs) do
 					Tween(i, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
-						BackgroundTransparency = (i == tabSwitcher and 0.98 or 1)
+						BackgroundTransparency = (i == tabSwitcher and 0.84 or 0.94)
 					}):Play()
 
 					if tabInfo.tabStroke then
 						Tween(tabInfo.tabStroke, TweenInfo.new(easetime, Enum.EasingStyle.Sine), {
-							Transparency = (i == tabSwitcher and 0.95 or 1)
+							Transparency = (i == tabSwitcher and 0.2 or 0.5)
 						}):Play()
 					end
 					if tabInfo.switcherImage then
@@ -4737,6 +4899,7 @@ function MacLib:Window(Settings)
 					end
 				end
 
+				tabs[tabSwitcher].tabContent.Visible = true
 				tabs[tabSwitcher].tabContent.Parent = content
 				currentTabInstance = tabs[tabSwitcher].tabContent
 				currentTab.Text = Settings.Name
@@ -4884,6 +5047,8 @@ function MacLib:Window(Settings)
 				switcherImage = tabImage,
 				switcherName = tabSwitcherName,
 			}
+			elements1.Visible = false
+			elements1.Parent = content
 
 			return TabFunctions
 		end
