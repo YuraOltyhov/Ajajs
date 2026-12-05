@@ -336,8 +336,9 @@ function MacLib:Window(Settings)
 	information.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	information.BorderSizePixel = 0
 	information.Position = UDim2.fromOffset(0, 31)
-	information.Size = UDim2.new(1, 0, 0, 72)
+	information.Size = UDim2.new(1, 0, 0, 88)
 	information.ClipsDescendants = true
+	information.ZIndex = 5
 
 	local divider2 = Instance.new("Frame")
 	divider2.Name = "Divider"
@@ -473,8 +474,9 @@ function MacLib:Window(Settings)
 	sidebarGroup.BackgroundTransparency = 1
 	sidebarGroup.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	sidebarGroup.BorderSizePixel = 0
-	sidebarGroup.Position = UDim2.fromOffset(0, 110)
-	sidebarGroup.Size = UDim2.new(1, 0, 1, -110)
+	sidebarGroup.Position = UDim2.fromOffset(0, 128)
+	sidebarGroup.ZIndex = 2
+	sidebarGroup.Size = UDim2.new(1, 0, 1, -128)
 
 	local userInfo = Instance.new("Frame")
 	userInfo.Name = "UserInfo"
@@ -1515,7 +1517,8 @@ function MacLib:Window(Settings)
 			tabSwitcher.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			tabSwitcher.BorderSizePixel = 0
 			tabSwitcher.Position = UDim2.fromScale(0.5, 0)
-			tabSwitcher.Size = UDim2.new(1, -8, 0, 24)
+			tabSwitcher.Size = UDim2.new(1, -8, 0, 32)
+			tabSwitcher.ClipsDescendants = true
 
 			tabIndex += 1
 			tabSwitcher.LayoutOrder = tabIndex
@@ -1568,13 +1571,13 @@ function MacLib:Window(Settings)
 			tabSwitcherName.TextTransparency = 0.1
 			tabSwitcherName.TextTruncate = Enum.TextTruncate.SplitWord
 			tabSwitcherName.TextXAlignment = Enum.TextXAlignment.Left
-			tabSwitcherName.TextYAlignment = Enum.TextYAlignment.Top
-			tabSwitcherName.AutomaticSize = Enum.AutomaticSize.Y
+			tabSwitcherName.TextYAlignment = Enum.TextYAlignment.Center
+			tabSwitcherName.AutomaticSize = Enum.AutomaticSize.None
 			tabSwitcherName.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 			tabSwitcherName.BackgroundTransparency = 1
 			tabSwitcherName.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			tabSwitcherName.BorderSizePixel = 0
-			tabSwitcherName.Size = UDim2.fromScale(1, 0)
+			tabSwitcherName.Size = UDim2.new(1, -8, 1, 0)
 			tabSwitcherName.Parent = tabSwitcher
 			tabSwitcherName.LayoutOrder = 1
 
@@ -1617,7 +1620,7 @@ function MacLib:Window(Settings)
 			elementsScrolling.BorderColor3 = Color3.fromRGB(0, 0, 0)
 			elementsScrolling.BorderSizePixel = 0
 			elementsScrolling.Size = UDim2.fromScale(1, 1)
-			elementsScrolling.ClipsDescendants = false
+			elementsScrolling.ClipsDescendants = true
 
 			local elementsScrollingUIPadding = Instance.new("UIPadding")
 			elementsScrollingUIPadding.Name = "ElementsScrollingUIPadding"
@@ -1721,7 +1724,7 @@ function MacLib:Window(Settings)
 					button.Name = "Button"
 					button.AutomaticSize = Enum.AutomaticSize.Y
 					button.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-					button.BackgroundTransparency = 0.9
+					button.BackgroundTransparency = 0.82
 					button.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					button.BorderSizePixel = 0
 					button.Size = UDim2.new(1, 0, 0, 28)
@@ -1736,8 +1739,8 @@ function MacLib:Window(Settings)
 					buttonEdge.Name = "ButtonEdge"
 					buttonEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 					buttonEdge.Color = Color3.fromRGB(236, 240, 248)
-					buttonEdge.Transparency = 0.22
-					buttonEdge.Thickness = 1.15
+					buttonEdge.Transparency = 0.12
+					buttonEdge.Thickness = 1.35
 					buttonEdge.Parent = button
 
 					local buttonInteract = Instance.new("TextButton")
@@ -2733,7 +2736,7 @@ function MacLib:Window(Settings)
 					local dropdown = Instance.new("Frame")
 					dropdown.Name = "Dropdown"
 					dropdown.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-					dropdown.BackgroundTransparency = 0.985
+					dropdown.BackgroundTransparency = 0.86
 					dropdown.BorderColor3 = Color3.fromRGB(0, 0, 0)
 					dropdown.BorderSizePixel = 0
 					dropdown.Size = UDim2.new(1, 0, 0, 20)
@@ -2781,7 +2784,8 @@ function MacLib:Window(Settings)
 					dropdownUIStroke.Name = "DropdownUIStroke"
 					dropdownUIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 					dropdownUIStroke.Color = Color3.fromRGB(236, 240, 248)
-					dropdownUIStroke.Transparency = 0.95
+					dropdownUIStroke.Transparency = 0.22
+					dropdownUIStroke.Thickness = 1.25
 					dropdownUIStroke.Parent = dropdown
 
 					local dropdownUICorner = Instance.new("UICorner")
@@ -3039,10 +3043,22 @@ function MacLib:Window(Settings)
 						option.TextColor3 = Color3.fromRGB(244, 247, 252)
 						option.TextSize = 14
 						option.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-						option.BackgroundTransparency = 1
+						option.BackgroundTransparency = 0.88
 						option.BorderColor3 = Color3.fromRGB(0, 0, 0)
 						option.BorderSizePixel = 0
 						option.Size = UDim2.new(1, 0, 0, 30)
+						option.AutoButtonColor = false
+
+						local optionCorner = Instance.new("UICorner")
+						optionCorner.CornerRadius = UDim.new(0, 8)
+						optionCorner.Parent = option
+						local optionEdge = Instance.new("UIStroke")
+						optionEdge.Name = "ButtonEdge"
+						optionEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+						optionEdge.Color = Color3.fromRGB(236, 240, 248)
+						optionEdge.Transparency = 0.28
+						optionEdge.Thickness = 1.1
+						optionEdge.Parent = option
 
 						local optionUIPadding = Instance.new("UIPadding")
 						optionUIPadding.Name = "OptionUIPadding"
@@ -3056,7 +3072,7 @@ function MacLib:Window(Settings)
 						optionName.RichText = true
 						optionName.TextColor3 = Color3.fromRGB(255, 255, 255)
 						optionName.TextSize = 13
-						optionName.TextTransparency = 0.5
+						optionName.TextTransparency = 0.08
 						optionName.TextTruncate = Enum.TextTruncate.AtEnd
 						optionName.TextXAlignment = Enum.TextXAlignment.Left
 						optionName.TextYAlignment = Enum.TextYAlignment.Top
@@ -4865,6 +4881,49 @@ function MacLib:Window(Settings)
 					end
 
 					return SpacerFunctions
+				end
+
+				function SectionFunctions:Viewport(Settings)
+					local height = 220
+					local vname = "Viewport"
+					if type(Settings) == "table" then
+						if type(Settings.Height) == "number" then
+							height = Settings.Height
+						end
+						if type(Settings.Name) == "string" and Settings.Name ~= "" then
+							vname = Settings.Name
+						end
+					end
+					local holder = Instance.new("Frame")
+					holder.Name = vname
+					holder.BackgroundTransparency = 1
+					holder.BorderSizePixel = 0
+					holder.Size = UDim2.new(1, 0, 0, height)
+					holder.ClipsDescendants = true
+					holder.Parent = section
+					local list = Instance.new("ScrollingFrame")
+					list.Name = "ViewportScroll"
+					list.Size = UDim2.fromScale(1, 1)
+					list.BackgroundTransparency = 1
+					list.BorderSizePixel = 0
+					list.ScrollBarThickness = 4
+					list.ScrollBarImageColor3 = Color3.fromRGB(236, 240, 248)
+					list.CanvasSize = UDim2.new()
+					list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+					list.Parent = holder
+					local layout = Instance.new("UIListLayout")
+					layout.Padding = UDim.new(0, 4)
+					layout.SortOrder = Enum.SortOrder.LayoutOrder
+					layout.Parent = list
+					local pad = Instance.new("UIPadding")
+					pad.PaddingRight = UDim.new(0, 4)
+					pad.PaddingBottom = UDim.new(0, 4)
+					pad.Parent = list
+					local api = {}
+					function api:Get()
+						return list
+					end
+					return api
 				end
 
 				return SectionFunctions
